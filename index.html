@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="SaveVideos prepares direct media links in your browser. No account, no server upload, no hidden proxying."
+    />
+    <title>SaveVideos — browser-first media downloader</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Applies the persisted theme before first paint to avoid a flash of the
+      // wrong theme. Keep the storage key in sync with src/features/settings.
+      (function () {
+        try {
+          var raw = localStorage.getItem('savevideos.settings.v1');
+          var parsed = raw ? JSON.parse(raw) : null;
+          var theme = parsed && parsed.settings && parsed.settings.theme;
+          var dark =
+            theme === 'dark' ||
+            (theme !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (error) {
+          /* Ignore — the app will apply a theme after hydration. */
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-full">
+    <div id="root"></div>
+    <noscript>
+      <p style="font-family: system-ui; padding: 2rem">
+        SaveVideos requires JavaScript because all media work happens locally in
+        your browser.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
