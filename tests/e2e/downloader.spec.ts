@@ -86,6 +86,10 @@ test.describe('direct media pipeline', () => {
       .getByRole('navigation', { name: 'Primary' })
       .getByRole('link', { name: 'History' })
       .click();
+    await expect(page).toHaveURL(/#\/history$/);
+    await expect(
+      page.getByRole('heading', { name: 'Download history', level: 1 }),
+    ).toBeVisible();
     await expect(page.getByText(FIXTURE_FILE_NAME, { exact: true })).toBeVisible();
     await expect(page.getByText('127.0.0.1:4173', { exact: true })).toBeVisible();
   });
